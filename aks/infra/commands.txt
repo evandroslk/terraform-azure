@@ -1,0 +1,8 @@
+az aks get-credentials --resource-group tutorial --name dev-demo
+curl --resolve "echo.antonputra.pvt:80:20.12.120.70" http://echo.antonputra.pvt/
+
+kubectl describe Certificate
+kubectl describe CertificateRequest
+kubectl describe Order
+kubectl describe Challenge
+kubectl get ing // get the public IP of ingress and put in DNS
