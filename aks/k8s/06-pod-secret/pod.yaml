@@ -1,0 +1,32 @@
+kind: Pod
+apiVersion: v1
+metadata:
+  name: busybox-secrets-store-inline-wi
+  labels:
+    azure.workload.identity/use: "true"
+  namespace: default
+spec:
+  serviceAccountName: "workload-identity-sa"
+  containers:
+    - name: busybox
+      image: registry.k8s.io/e2e-test-images/busybox:1.29-4
+      command:
+        - "/bin/sleep"
+        - "10000"
+      volumeMounts:
+      - name: mysql-secret
+        mountPath: "/mnt/secrets-store"
+        readOnly: true
+      env:
+        - name: MY-SQL-PASSWORD-ENV
+          valueFrom:
+            secretKeyRef:
+              name: mysql-secret-k8s
+              key: MYSQL-DB-PASSWORD-KEY
+  volumes:
+    - name: mysql-secret
+      csi:
+        driver: secrets-store.csi.k8s.io
+        readOnly: true
+        volumeAttributes:
+          secretProviderClass: "mysql-spc"

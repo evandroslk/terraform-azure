@@ -53,6 +53,10 @@ resource "azurerm_kubernetes_cluster" "this" {
       identity_ids = [azurerm_user_assigned_identity.base.id]
     }
 
+    key_vault_secrets_provider {
+      secret_rotation_enabled = false
+    }
+
     tags = {
         env = local.env
     }

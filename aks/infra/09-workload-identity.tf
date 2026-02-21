@@ -5,7 +5,7 @@ resource "azurerm_user_assigned_identity" "dev_test" {
 }
 
 resource "azurerm_federated_identity_credential" "dev_test" {
-  count = local.create_workload_identity ? 1 : 0
+  count = local.create_workload_identity_for_storage_account ? 1 : 0
 
   name                = "dev-test"
   resource_group_name = local.resource_group_name
